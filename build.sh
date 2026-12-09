@@ -17,9 +17,7 @@ unzip -tq /tmp/munpilot-source.zip
 mkdir -p public
 unzip -q -o /tmp/munpilot-source.zip index.html app.js -d public
 
-# Decode the verified compressed patcher before applying the Gemini update.
-base64 -d patch-gemini.cjs.gz.b64 > /tmp/patch-gemini.cjs.gz
-gzip -dc /tmp/patch-gemini.cjs.gz > patch-gemini.cjs
+# Apply the checked-in Gemini patcher so model and request fixes are versioned.
 node --check patch-gemini.cjs
 node patch-gemini.cjs
 
