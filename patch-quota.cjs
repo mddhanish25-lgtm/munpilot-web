@@ -6,6 +6,18 @@ const appPath = path.join(__dirname, 'public', 'app.js');
 const htmlPath = path.join(__dirname, 'public', 'index.html');
 function fail(message) { throw new Error('[Quota patch] ' + message); }
 let app = fs.readFileSync(appPath, 'utf8');
+const oldJsonConfig = [
+  '        maxOutputTokens: maxTokens,',
+  "        responseMimeType: 'application/json',",
+  '        responseSchema: OUTPUT_SCHEMA,',
+  '        ...(search ? { temperature: 1.0 } : {})'
+].join('\\n');
+const newJsonConfig = [
+  '        maxOutputTokens: maxTokens,',
+  "        ...(search ? { temperature: 1.0 } : { responseMimeType: 'application/json', responseSchema: OUTPUT_SCHEMA })"
+].join('\\n');
+if (!app.includes(oldJsonConfig)) fail('Could not locate Gemini JSON/search conflict.');
+app = app.replace(oldJsonConfig, newJsonConfig);
 app = app.replace("return localStorage.getItem('munpilot_gemini_model') || 'gemini-3.5-flash';", "return localStorage.getItem('munpilot_gemini_model') || 'gemini-3.8-flash';");
 const start = app.indexOf('function getGeminiModelLadder(search) {');
 const end = app.indexOf('\nasync function callGemini', start);
