@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: munpilot-web
+    runtime: static
+    buildCommand: bash build.sh
+    staticPublishPath: ./public
+    autoDeploy: true
