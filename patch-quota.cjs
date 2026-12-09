@@ -11,11 +11,11 @@ const oldJsonConfig = [
   "        responseMimeType: 'application/json',",
   '        responseSchema: OUTPUT_SCHEMA,',
   '        ...(search ? { temperature: 1.0 } : {})'
-].join('\\n');
+].join('\n');
 const newJsonConfig = [
   '        maxOutputTokens: maxTokens,',
   "        ...(search ? { temperature: 1.0 } : { responseMimeType: 'application/json', responseSchema: OUTPUT_SCHEMA })"
-].join('\\n');
+].join('\n');
 if (!app.includes(oldJsonConfig)) fail('Could not locate Gemini JSON/search conflict.');
 app = app.replace(oldJsonConfig, newJsonConfig);
 app = app.replace("return localStorage.getItem('munpilot_gemini_model') || 'gemini-3.5-flash';", "return localStorage.getItem('munpilot_gemini_model') || 'gemini-3.8-flash';");
