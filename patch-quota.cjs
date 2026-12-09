@@ -34,7 +34,8 @@ const ladder = [
   '  ];',
   "  const groundedSearch = ['gemini-2.5-flash-lite'];",
   '  const chosen = getSelectedModel();',
-  '  return search ? groundedSearch : [...new Set([chosen, ...smart])];',
+  '  const selected = smart.includes(chosen) ? [chosen] : [];',
+  '  return search ? groundedSearch : [...new Set([...selected, ...smart])];',
   '}'
 ].join('\n');
 app = app.slice(0, start) + ladder + app.slice(end);
