@@ -23,6 +23,7 @@ node --check patch-gemini.cjs
 node patch-gemini.cjs
 node --check patch-quota.cjs
 node patch-quota.cjs
+node patch-two-stage.cjs
 
 test -s public/index.html
 test -s public/app.js
