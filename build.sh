@@ -11,17 +11,20 @@ cd "$(dirname "$0")"
 
 actual_size="$(wc -c < /tmp/munpilot-source.b64 | tr -d ' ')"
 test "$actual_size" = "44596"
-
 base64 -d /tmp/munpilot-source.b64 > /tmp/munpilot-source.zip
 unzip -tq /tmp/munpilot-source.zip
 mkdir -p public
 unzip -q -o /tmp/munpilot-source.zip index.html app.js -d public
 
-# Apply the checked-in Gemini patcher so model and request fixes are versioned.
+# Restore the known-good Gemini REST request patch, then apply quota-aware routing.
+base64 -d patch-gemini.cjs.gz.b64 > /tmp/patch-gemini.cjs.gz
+gzip -dc /tmp/patch-gemini.cjs.gz > patch-gemini.cjs
 node --check patch-gemini.cjs
 node patch-gemini.cjs
+node --check patch-quota.cjs
+node patch-quota.cjs
 
 test -s public/index.html
 test -s public/app.js
 node --check public/app.js
-printf 'MUNPilot archive verified; Gemini generateContent patch applied.\n'
+printf 'MUNPilot archive verified; Gemini API and quota patches applied.\n'
